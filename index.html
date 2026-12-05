@@ -2048,10 +2048,10 @@ const GLOSSARY = [
 
 // 発展あつかいの問題・用語（それ以外は基本）。院試でよく出る範囲を基本にしている
 const ADV = new Set([
-  "b11", "b16", "s03", "s05", "s06", "s08", "s09", "s10", "s11", "s12", "s13", "s15", "s16", "c08", "c09", "c10", "c16", "c17", "c18", "n13", "n14",
-  "tb11", "tb20", "tm03", "tm06", "tm07", "tm12", "tc04", "tc05", "tc06", "tc07", "tc08", "tc10", "tc11",
-  "ts01", "ts04", "ts05", "ts06", "ts07", "ts08", "ts09", "ts10", "ts11", "ts12", "tn04", "tn07", "tn08", "tn09", "tn10",
-  "te02", "te03", "te04", "te05", "te07", "te09", "te10", "te11"
+  "b11", "b16", "s03", "s05", "s06", "s08", "s11", "s15", "s16", "c08", "c09", "c10", "c16", "c17", "c18", "n13", "n14",
+  "tb20", "tm03", "tm06", "tm07", "tm12", "tc04", "tc05", "tc06", "tc07", "tc08", "tc10", "tc11",
+  "ts01", "ts04", "ts05", "ts06", "ts07", "ts08", "ts12", "tn04", "tn07", "tn08", "tn09", "tn10",
+  "te02", "te03", "te05", "te07", "te09", "te10", "te11"
 ]);
 
 
@@ -2158,7 +2158,7 @@ function renderLevelUI() {
   });
   const advQ = QUIZ.filter(isAdv).length, advG = GLOSSARY.filter(isAdv).length;
   document.querySelectorAll(".level-note").forEach(el => {
-    el.textContent = state.level === "basic" ? `発展（クイズ ${advQ} 問・用語 ${advG} 語）は隠しています` : "正則・正規、可算公理、めずらしい反例なども出ます";
+    el.textContent = state.level === "basic" ? `発展（クイズ ${advQ} 問・用語 ${advG} 語）は隠しています` : "正則・正規、いろいろなコンパクト性、めずらしい反例なども出ます";
   });
 }
 function setLevel(lv) {
