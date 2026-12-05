@@ -26,6 +26,7 @@
     --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-amber-600: oklch(66.6% 0.179 58.318);
     --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
     --color-amber-900: oklch(41.4% 0.112 45.904);
     --color-teal-50: oklch(98.4% 0.014 180.72);
     --color-teal-200: oklch(91% 0.096 180.426);
@@ -578,6 +579,9 @@
   .bg-amber-50 {
     background-color: var(--color-amber-50);
   }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
   .bg-amber-600 {
     background-color: var(--color-amber-600);
   }
@@ -817,6 +821,9 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
   }
   .text-amber-900 {
     color: var(--color-amber-900);
@@ -1331,6 +1338,7 @@
     body.dark-mode .text-indigo-800 { color: #a5b4fc !important; }
     body.dark-mode .bg-amber-100 { background-color: rgba(120, 53, 15, 0.5) !important; }
     body.dark-mode .text-amber-900 { color: #fde68a !important; }
+    body.dark-mode .text-amber-800 { color: #fde68a !important; }
     body.dark-mode .bg-rose-100 { background-color: rgba(136, 19, 55, 0.45) !important; }
     body.dark-mode .text-rose-800, body.dark-mode .text-rose-700 { color: #fda4af !important; }
     body.dark-mode .bg-teal-50 { background-color: rgba(19, 78, 74, 0.45) !important; }
@@ -1423,6 +1431,12 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
         <h3 class="text-sm font-bold text-slate-900">分野ごとの定着 <span class="text-xs font-normal text-slate-500">（タップでその分野のクイズ）</span></h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
+        </div>
         <div id="home-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
@@ -1502,6 +1516,12 @@
           <h2 class="text-xl font-bold text-slate-900">○×クイズ</h2>
           <p class="text-sm text-slate-600 mt-1">主張が正しいかどうかを答えます。「一般の位相空間で言えるか」に注意。まちがいやすい所と反例を集めました。</p>
         </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="quiz-cat" class="block text-xs font-bold text-slate-600 mb-1.5">分野</label>
@@ -1577,6 +1597,12 @@
         </select>
         <button id="ce-mask-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 transition-colors">赤シート：反例を隠す</button>
       </div>
+      <div class="flex flex-wrap items-center gap-2 px-1">
+        <span class="text-xs font-semibold text-slate-500">レベル</span>
+        <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+        <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+        <span class="level-note text-[11px] text-slate-500"></span>
+      </div>
       <p class="text-[11px] text-slate-500 px-1">成り立たない主張 <span id="ce-count" class="font-bold text-slate-700">0</span> 件。隠した反例はタップでめくれます。</p>
       <div id="ce-items" class="space-y-3"></div>
     </section>
@@ -1595,6 +1621,12 @@
           <select id="gl-known" aria-label="表示する用語" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
             <option value="all">全部</option><option value="todo">まだの用語だけ</option><option value="done">言えた用語だけ</option>
           </select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs font-semibold text-slate-500">赤シート</span>
@@ -2014,6 +2046,14 @@ const GLOSSARY = [
   { id: "te11", cat: "ex", t: "K 位相", d: "R で K = {1/n} とし、開区間と「開区間から K を除いたもの」を開基とする位相。", x: "ハウスドルフだが正則でない。" }
 ];
 
+// 発展あつかいの問題・用語（それ以外は基本）。院試でよく出る範囲を基本にしている
+const ADV = new Set([
+  "b11", "b16", "s03", "s05", "s06", "s08", "s09", "s10", "s11", "s12", "s13", "s15", "s16", "c08", "c09", "c10", "c16", "c17", "c18", "n13", "n14",
+  "tb11", "tb20", "tm03", "tm06", "tm07", "tm12", "tc04", "tc05", "tc06", "tc07", "tc08", "tc10", "tc11",
+  "ts01", "ts04", "ts05", "ts06", "ts07", "ts08", "ts09", "ts10", "ts11", "ts12", "tn04", "tn07", "tn08", "tn09", "tn10",
+  "te02", "te03", "te04", "te05", "te07", "te09", "te10", "te11"
+]);
+
 
 // ==================== 状態 ====================
 const STORAGE_KEY = "topology_master_v1";
@@ -2029,7 +2069,8 @@ let state = {
   ceMasked: false,
   known: {},        // { 用語id: true }：定義を言えた用語
   glMask: "none",   // "none" | "def" | "term"
-  glOrder: null     // まぜたときの並び（id の配列）
+  glOrder: null,    // まぜたときの並び（id の配列）
+  level: "basic"    // "basic"：基本だけ / "all"：発展もふくむ
 };
 
 // ==================== 小道具 ====================
@@ -2085,6 +2126,7 @@ function loadState() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (!saved || typeof saved !== "object") return;
     if (typeof saved.darkMode === "boolean") state.darkMode = saved.darkMode;
+    if (saved.level === "all" || saved.level === "basic") state.level = saved.level;
     if (saved.known && typeof saved.known === "object") GLOSSARY.forEach(g => { if (saved.known[g.id] === true) state.known[g.id] = true; });
     if (saved.progress && typeof saved.progress === "object") {
       QUIZ.forEach(q => {
@@ -2097,12 +2139,35 @@ function loadState() {
   } catch (e) { /* 壊れたデータは無視 */ }
 }
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: state.progress, known: state.known, darkMode: state.darkMode })); } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: state.progress, known: state.known, darkMode: state.darkMode, level: state.level })); } catch (e) {}
   updateHeader();
 }
 function isSolid(q) { const p = state.progress[q.id]; return !!p && p.streak >= 2; }
 function isWeak(q) { const p = state.progress[q.id]; return !!p && p.streak === 0; }
 function isSeen(q) { return !!state.progress[q.id]; }
+function isAdv(x) { return ADV.has(x.id); }
+function inLevel(x) { return state.level === "all" || !isAdv(x); }
+function activeQuiz() { return QUIZ.filter(inLevel); }
+function activeGlossary() { return GLOSSARY.filter(inLevel); }
+const ADV_BADGE = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">発展</span>';
+function renderLevelUI() {
+  document.querySelectorAll(".level-btn").forEach(b => {
+    const on = b.dataset.level === state.level;
+    b.className = "level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (on ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const advQ = QUIZ.filter(isAdv).length, advG = GLOSSARY.filter(isAdv).length;
+  document.querySelectorAll(".level-note").forEach(el => {
+    el.textContent = state.level === "basic" ? `発展（クイズ ${advQ} 問・用語 ${advG} 語）は隠しています` : "正則・正規、可算公理、めずらしい反例なども出ます";
+  });
+}
+function setLevel(lv) {
+  if (state.level === lv) return;
+  state.level = lv; saveState(); renderLevelUI();
+  renderHome(); renderCounter(); renderGlossary();
+  if (!$("quiz-setup").classList.contains("hidden")) return;
+  quizBackToSetup();
+}
 function updateHeader() {
   $("header-pct").textContent = `${Math.round((QUIZ.filter(isSolid).length / QUIZ.length) * 100)}%`;
 }
@@ -2129,17 +2194,18 @@ function switchTab(name) {
 
 // ==================== ホーム ====================
 function renderHome() {
-  const seen = QUIZ.filter(isSeen).length, solid = QUIZ.filter(isSolid).length, weak = QUIZ.filter(isWeak).length;
+  const AQ = activeQuiz(), AG = activeGlossary();
+  const seen = AQ.filter(isSeen).length, solid = AQ.filter(isSolid).length, weak = AQ.filter(isWeak).length;
   $("home-kpi-seen").textContent = seen;
-  $("home-kpi-seen-sub").textContent = `全 ${QUIZ.length} 問`;
-  $("home-kpi-solid").textContent = `${Math.round((solid / QUIZ.length) * 100)}%`;
+  $("home-kpi-seen-sub").textContent = `全 ${AQ.length} 問`;
+  $("home-kpi-solid").textContent = `${Math.round((solid / AQ.length) * 100)}%`;
   $("home-kpi-weak").textContent = weak;
-  $("home-gl-known").textContent = GLOSSARY.filter(g => state.known[g.id]).length;
-  $("home-gl-total").textContent = GLOSSARY.length;
+  $("home-gl-known").textContent = AG.filter(g => state.known[g.id]).length;
+  $("home-gl-total").textContent = AG.length;
   const grid = $("home-cat-grid");
   grid.innerHTML = "";
   QUIZ_CATS.forEach(cat => {
-    const items = QUIZ.filter(q => q.cat === cat), done = items.filter(isSolid).length;
+    const items = AQ.filter(q => q.cat === cat), done = items.filter(isSolid).length;
     const pct = Math.round((done / items.length) * 100);
     const btn = document.createElement("button");
     btn.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-slate-50 transition-all space-y-2";
@@ -2295,7 +2361,7 @@ function renderDiagram() {
 // ==================== ○×クイズ ====================
 function startQuiz() {
   const cat = $("quiz-cat").value, source = $("quiz-source").value, count = parseInt($("quiz-count").value, 10);
-  let pool = QUIZ.filter(q => cat === "all" || q.cat === cat);
+  let pool = activeQuiz().filter(q => cat === "all" || q.cat === cat);
   if (source === "weak") pool = pool.filter(isWeak);
   if (!pool.length) { showToast(source === "weak" ? "苦手の問題はありません" : "問題がありません"); return; }
   shuffle(pool);
@@ -2314,7 +2380,7 @@ function renderQuestion() {
   const q = state.queue[state.qIndex];
   state.answered = false;
   $("quiz-progress").textContent = `Q${state.qIndex + 1} / ${state.queue.length}`;
-  $("quiz-tag").textContent = CAT_LABELS[q.cat];
+  $("quiz-tag").textContent = CAT_LABELS[q.cat] + (isAdv(q) ? "・発展" : "");
   $("quiz-score").textContent = state.score;
   $("quiz-statement").innerHTML = fmt(q.s);
   document.querySelectorAll(".quiz-ans").forEach(b => {
@@ -2372,17 +2438,19 @@ function quizBackToSetup() {
 function shortName(s) { return s.replace(/（.*?）/g, ""); }
 function buildCounterList() {
   const list = [];
-  CHAINS.forEach(c => c.levels.forEach((lv, i) => {
+  // 基本だけのときは、クイズの基本問題から来た反例にしぼる（マップと関係図の反例は発展あつかい）
+  const adv = state.level === "all";
+  if (adv) CHAINS.forEach(c => c.levels.forEach((lv, i) => {
     const inner = c.levels[i + 1];
     if (!inner) return;
     list.push({ cat: c.cat, claim: `${shortName(lv.name)}ならば、${shortName(inner.name)}である。`, ex: lv.ex, why: lv.why, from: c.title });
   }));
   const DG_CAT = { cpt: "cpt", count: "sep", conn: "conn", map: "basic", metric: "cpt" };
-  DIAGRAMS.forEach(d => d.non.forEach(x => {
+  if (adv) DIAGRAMS.forEach(d => d.non.forEach(x => {
     const nm = id => d.nodes.find(n => n.id === id).label;
     list.push({ cat: DG_CAT[d.id] || "basic", claim: `${nm(x.a)}ならば、${nm(x.b)}である。`, ex: x.ex, why: x.why, from: d.title });
   }));
-  QUIZ.filter(q => !q.a).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "○×クイズ" }));
+  activeQuiz().filter(q => !q.a).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "○×クイズ" }));
   return list;
 }
 function renderCounter() {
@@ -2416,7 +2484,7 @@ function renderCounter() {
 // ==================== 用語集 ====================
 function renderGlossary() {
   const q = $("gl-search").value.trim().toLowerCase(), cat = $("gl-cat").value, known = $("gl-known").value;
-  let items = GLOSSARY.filter(g => (cat === "all" || g.cat === cat)
+  let items = activeGlossary().filter(g => (cat === "all" || g.cat === cat)
     && (known === "all" || (known === "done") === !!state.known[g.id])
     && (!q || plain(`${g.t} ${g.d} ${g.x || ""}`).toLowerCase().includes(q)));
   if (state.glOrder) { const rank = {}; state.glOrder.forEach((id, i) => { rank[id] = i; }); items.sort((a, b) => rank[a.id] - rank[b.id]); }
@@ -2437,7 +2505,7 @@ function renderGlossary() {
     div.innerHTML = `
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[g.cat]}</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[g.cat]}</span>${isAdv(g) ? " " + ADV_BADGE : ""}
           <div class="mt-1.5"><span class="gl-cell inline-block px-1.5 py-0.5 text-lg font-bold text-slate-900${maskT}">${fmt(g.t)}</span></div>
         </div>
         <button data-gl="${g.id}" aria-pressed="${done}" class="gl-known-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${done ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}">${done ? "✓ 言えた" : "言えた"}</button>
@@ -2476,6 +2544,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".home-mode-card").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.launch)));
   $("home-cta-map").addEventListener("click", () => switchTab("map"));
   $("home-cta-quiz").addEventListener("click", () => { $("quiz-cat").value = "all"; $("quiz-count").value = "10"; switchTab("quiz"); startQuiz(); });
+
+  document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.level)));
+  renderLevelUI();
 
   $("quiz-start-btn").addEventListener("click", startQuiz);
   document.querySelectorAll(".quiz-ans").forEach(b => b.addEventListener("click", () => answerQuestion(b.dataset.ans === "true")));
